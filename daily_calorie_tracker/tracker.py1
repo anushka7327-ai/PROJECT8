@@ -1,0 +1,65 @@
+import csv
+import pandas as pd
+
+def load_manual():
+    marks = {}
+    n = int(input("How many students? "))
+    for i in range(n):
+        name = input(f"Enter name of student {i+1}: ")
+        mark = float(input(f"Enter marks of {name}: "))
+        marks[name] = mark
+    return marks
+
+
+def load_from_csv():
+    file_path = input("Enter CSV file path: ")
+
+    # Choose method
+    print("\nChoose CSV loading method:")
+    print("1. Using csv module")
+    print("2. Using pandas")
+    choice = input("Enter choice (1/2): ")
+
+    marks = {}
+
+    if choice == "1":
+        # Using csv module
+        with open(file_path, "r") as f:
+            reader = csv.reader(f)
+            next(reader)  # skip header
+            for row in reader:
+                name, mark = row
+                marks[name] = float(mark)
+
+    elif choice == "2":
+        # Using pandas
+        df = pd.read_csv(file_path)
+        for index, row in df.iterrows():
+            marks[row["name"]] = float(row["marks"])
+
+    else:
+        print("Invalid choice!")
+    
+    return marks
+
+
+# ---------------------- MAIN PROGRAM ----------------------
+print("Choose input method:")
+print("a) Manual entry")
+print("b) Load from CSV")
+
+choice = input("Enter choice (a/b): ")
+
+if choice == "a":
+    marks = load_manual()
+
+elif choice == "b":
+    marks = load_from_csv()
+
+else:
+    print("Invalid option!")
+    marks = {}
+
+# ---------------------- OUTPUT ----------------------
+print("\nFinal Student Marks Dictionary:")
+print(marks)

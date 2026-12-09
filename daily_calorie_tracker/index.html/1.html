@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Display</title>
+    <style>
+        .cont{
+            border: 1px solid black;
+            height: 400px;
+            width: 500px;
+            display:flex;
+            padding:20px;
+            flex-direction: column;
+            align-items: start;
+            justify-content: center;
+            align-items: start;
+            flex-wrap: wrap;
+            align-content :space-around;
+        }
+        .cont>div{
+            padding: 20px;
+            width: 200px;
+        }
+        .cont>div:nth-child(1){
+            background-color: teal;
+            flex-grow: 1;
+            flex-shrink: 2;
+            flex-basis: 200px;
+        }
+        .cont>div:nth-child(2){
+            order: 1;
+            background-color: blueviolet;
+        }
+        .cont>div:nth-child(3){
+            order: 1;
+            background-color: rgb(43, 226, 49);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class= "cont">
+    <div>1</div>
+    <div>2</div>
+    <div>3</div>
+    <div>4</div>
+    <div>5</div>
+    <div>6</div>
+    <div>7</div>
+    <div>8</div>
+    <div>9</div>
+    </div>
+</body>
+</html>
